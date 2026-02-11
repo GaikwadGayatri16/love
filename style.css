@@ -1,0 +1,335 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  background: #0f0f1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Poppins, sans-serif;
+}
+
+.reel {
+  width: 360px;
+  height: 640px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(#0b132b, #1c2541);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+}
+
+/* SKY */
+.sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, #1f2a48, #0b132b 70%);
+}
+
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+.s1 { top: 60px; left: 40px; }
+.s2 { top: 120px; left: 260px; }
+.s3 { top: 200px; left: 100px; }
+.s4 { top: 80px; left: 200px; }
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* GROUND */
+.ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  background: #2a1a3d;
+}
+
+/* LAMP */
+.lamp {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  width: 6px;
+  height: 140px;
+  background: #444;
+}
+.lamp::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -14px;
+  width: 34px;
+  height: 20px;
+  background: gold;
+  border-radius: 10px;
+  box-shadow: 0 0 20px gold;
+}
+
+/* FACES */
+.eye {
+  width: 4px;
+  height: 4px;
+  background: #222;
+  border-radius: 50%;
+  position: absolute;
+  top: 12px;
+}
+.eye.left { left: 10px; }
+.eye.right { right: 10px; }
+
+.mouth {
+  width: 10px;
+  height: 4px;
+  border-bottom: 2px solid #333;
+  border-radius: 0 0 10px 10px;
+  position: absolute;
+  bottom: 8px;
+  left: 12px;
+}
+
+/* CHARACTERS */
+.boy, .girl {
+  position: absolute;
+  bottom: 120px;
+}
+
+.boy {
+  left: -80px;
+  animation: boyRun 6s forwards;
+}
+
+.girl {
+  right: 70px;
+  animation: girlTurn 6s forwards;
+  transform-origin: bottom center;
+}
+
+/* ===== IMPROVED REALISTIC HAIR ===== */
+
+/* ===== CLEAN REALISTIC HAIR (FIXED) ===== */
+
+/* Keep hair behind face */
+.boy .hair,
+.girl .hair {
+  position: absolute;
+  z-index: 1;
+}
+
+/* Keep face above hair */
+.boy .head,
+.girl .head {
+  position: relative;
+  z-index: 2;
+}
+
+/* Boy Hair – neat short hair, not covering eyes */
+.boy .hair {
+  width: 44px;
+  height: 22px;
+  top: -10px;                 /* lifted above eyes */
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 30% 20%, #3a3a3a, #0a0a0a 70%);
+  border-radius: 70% 70% 50% 50%;
+}
+
+/* Small fringe (safe, not blocking eyes) */
+.boy .hair::before {
+  content: "";
+  position: absolute;
+  width: 0px;
+  height: 0px;               /* very small */
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  background: #0a0a0a;
+  border-radius: 0 0 6px 6px;
+}
+
+/* Girl Hair – longer, behind face */
+.girl .hair {
+  width: 50px;
+  height: 32px;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 30% 20%, #4b2b2b, #0a0202 75%);
+  border-radius: 70% 70% 70% 70%;
+}
+
+/* Girl side locks (anchored to hair, not floating) */
+.girl .hair::before,
+.girl .hair::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 16px;
+  bottom: -6px;             /* stays near face */
+  background: linear-gradient(#2a0f0f, #050101);
+  border-radius: 0 0 10px 10px;
+}
+
+.girl .hair::before { left: -4px; }
+.girl .hair::after  { right: -4px; }
+
+
+/* Body parts */
+.head {
+  width: 34px;
+  height: 34px;
+  background: #ffd1b3;
+  border-radius: 50%;
+  margin: auto;
+  position: relative;
+}
+
+.body {
+  width: 28px;
+  height: 60px;
+  background: #4da6ff;
+  border-radius: 10px;
+  margin: auto;
+}
+.girl .body { background: #ff7eb3; }
+
+.arm {
+  width: 8px;
+  height: 36px;          /* slightly shorter */
+  background: #ffd1b3;
+  position: absolute;
+  top: 40px;             /* move arms higher */
+  border-radius: 6px;
+}
+
+.boy .arm.left { left: -6px; }
+.boy .arm.right {
+  right: -6px;
+  transform-origin: top;
+  animation: roseGive 6s forwards;
+}
+
+.girl .arm.left { left: -6px; 
+transform-origin: top;
+  animation: girlReach 6s forwards;
+  animation-timing-function: ease-in-out;
+  }
+.girl .arm.right { right: -6px; 
+  
+}
+
+/* Legs */
+.leg {
+  width: 8px;
+  height: 40px;
+  background: #111;
+  position: absolute;
+  bottom: -40px;
+  border-radius: 6px;
+}
+.boy .leg.left { left: 6px; animation: walk 0.4s infinite alternate; }
+.boy .leg.right { right: 6px; animation: walk 0.4s infinite alternate-reverse; }
+
+.girl .leg.left { left: 6px; }
+.girl .leg.right { right: 6px; }
+
+/* Rose */
+.rose {
+  position: absolute;
+  bottom: -18px;
+  right: -10px;
+}
+
+/* Animations */
+@keyframes boyRun {
+  0% { left: -80px; }
+  60% { left: 150px; }
+  100% { left: 170px; }
+}
+
+@keyframes roseGive {
+  0%, 60% { transform: rotate(0); }
+  80%, 100% { transform: rotate(-35deg); }
+}
+
+
+
+@keyframes walk {
+  from { transform: rotate(12deg); }
+  to { transform: rotate(-12deg); }
+}
+
+/* HEART */
+.heart {
+  position: absolute;
+  top: 180px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  font-size: 48px;
+  animation: heartPop 6s forwards;
+}
+
+@keyframes heartPop {
+  0%, 60% { transform: translateX(-50%) scale(0); }
+  80% { transform: translateX(-50%) scale(1.5); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+.caption {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-size: 16px;
+  opacity: 0;
+  animation: textShow 6s forwards;
+}
+
+@keyframes textShow {
+  0%, 65% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.blush {
+  width: 8px;
+  height: 5px;
+  background: #ff6f91;
+  border-radius: 50%;
+  position: absolute;
+  top: 18px;
+  opacity: 0;
+  filter: blur(0.5px);
+}
+
+.blush.left { left: 4px; }
+.blush.right { right: 4px; }
+
+/* Blush appears when rose is given */
+.boy { animation: boyRun 6s forwards; }
+.girl { animation: girlTurn 6s forwards; }
+
+.boy .blush,
+.girl .blush {
+  animation: blushShow 6s forwards;
+}
+
+@keyframes blushShow {
+  0%, 60% { opacity: 0; }
+  80%, 100% { opacity: 0.6; }
+}
+@keyframes girlReach {
+  0%, 60% {
+    transform: rotate(0deg);
+  }
+  80%, 100% {
+    transform: rotate(12deg) translateX(-2px);  /* reach towards rose */
+  }
+}
